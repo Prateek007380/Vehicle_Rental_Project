@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/vehicle_rental}
+    username: ${DB_USERNAME:rental}
+    password: ${DB_PASSWORD:rental}
+  jpa:
+    hibernate.ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+server.port: 8080
+app:
+  jwt-secret: ${JWT_SECRET:change-me-in-development-at-least-32-characters}
+  cors-origin: ${CORS_ORIGIN:http://localhost:5173}
