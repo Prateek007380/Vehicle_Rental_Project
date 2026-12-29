@@ -79,3 +79,4 @@ Use `customer@rental.local`, `manager@rental.local`, or `admin@rental.local` wit
 ## Scope and limitations
 
 This is a single-threaded teaching CLI. Repository writes are not transactional and vehicle availability prevents multiple future bookings for the same vehicle even for different dates. The demo login uses hard-coded credentials and a placeholder password hash. Registration creates a user for the current menu session and does not persist login credentials. Payment is simulated and admin revenue is a sum of booking totals, not verified payments. PostgreSQL schema and legacy web projects remain separate from the CLI runtime.
+please check it
