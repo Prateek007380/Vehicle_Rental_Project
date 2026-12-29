@@ -5,6 +5,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * In-memory notification inbox used by the CLI to record and read per-user messages.
+ */
 final class ConsoleNotificationObserver implements NotificationInbox {
     private final Map<String, List<String>> inbox = new HashMap<>();
 

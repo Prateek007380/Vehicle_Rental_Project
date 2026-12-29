@@ -6,6 +6,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+/**
+ * Single-threaded in-memory repository implementation seeded with sample fleet vehicles.
+ * Read methods return unmodifiable snapshots so callers cannot mutate internal state.
+ */
 final class InMemoryStore implements VehicleRepository, BookingRepository {
     private final Map<VehicleId, Vehicle> vehicles = new LinkedHashMap<>();
     private final Map<BookingId, Booking> bookings = new LinkedHashMap<>();

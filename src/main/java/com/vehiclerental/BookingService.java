@@ -2,6 +2,9 @@ package com.vehiclerental;
 
 import java.util.NoSuchElementException;
 
+/**
+ * Application service coordinating vehicle booking creation and lifecycle status changes.
+ */
 final class BookingService {
     private final VehicleRepository vehicles;
     private final BookingRepository bookings;
@@ -13,8 +16,15 @@ final class BookingService {
         this.pricing = Contracts.required(pricing, "Pricing strategy");
     }
 
-    // Requires a valid customer, vehicle ID and period. On success, saves the
-    // confirmed booking and the reserved vehicle. The in-memory store is single-threaded.
+    /**
+     * Books an available vehicle for the given customer and rental period.
+     * Prevents overlapping active or confirmed bookings before reserving the vehicle.
+     *
+     * @param customer customer placing the booking
+     * @param vehicleId target vehicle identifier
+     * @param period desired rental period
+     * @return newly created confirmed booking
+     */
     Booking book(UserId customer, VehicleId vehicleId, RentalPeriod period) {
         Contracts.required(customer, "Customer ID");
         Contracts.required(vehicleId, "Vehicle ID");
@@ -39,7 +49,14 @@ final class BookingService {
         return result;
     }
 
-    // Centralizes lifecycle rules so every caller follows the same transitions.
+    /**
+     * Transitions an existing booking to {@code target} using domain lifecycle rules
+     * and releases the associated vehicle when completed.
+     *
+     * @param id booking identifier
+     * @param target target lifecycle status
+     * @return updated booking
+     */
     Booking changeStatus(BookingId id, BookingStatus target) {
         Contracts.required(id, "Booking ID");
         Booking booking = bookings.findBookings().stream().filter(b -> b.id().equals(id)).findFirst()

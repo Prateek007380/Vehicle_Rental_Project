@@ -4,6 +4,9 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
 
+/**
+ * Pricing strategy that applies a 20% surcharge on Saturday and Sunday rental days.
+ */
 final class WeekendPricingStrategy implements PricingStrategy {
     @Override public Money calculate(Vehicle vehicle, RentalPeriod period) {
         Contracts.required(vehicle, "Vehicle");
