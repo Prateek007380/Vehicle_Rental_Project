@@ -2,6 +2,9 @@ package com.vehiclerental;
 
 import java.math.BigDecimal;
 
+/**
+ * Represents a four-door sedan vehicle in the rental fleet.
+ */
 final class Car extends Vehicle {
     Car(VehicleId id, String registration, String brand, String model, BigDecimal price, BigDecimal deposit) {
         super(id, registration, brand, model, Category.CAR, price, deposit);

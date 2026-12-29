@@ -1,5 +1,9 @@
 package com.vehiclerental;
 
+/**
+ * Immutable sealed base type representing a rentable vehicle in the fleet.
+ * Availability transitions return a new copy without mutating existing instances.
+ */
 abstract sealed class Vehicle permits Car, Bike, SUV, Truck {
     private final VehicleId id;
     private final String registration;

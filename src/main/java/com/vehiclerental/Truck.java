@@ -2,6 +2,9 @@ package com.vehiclerental;
 
 import java.math.BigDecimal;
 
+/**
+ * Represents a utility truck in the rental fleet.
+ */
 final class Truck extends Vehicle {
     Truck(VehicleId id, String registration, String brand, String model, BigDecimal price, BigDecimal deposit) {
         super(id, registration, brand, model, Category.TRUCK, price, deposit);

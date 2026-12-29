@@ -2,6 +2,9 @@ package com.vehiclerental;
 
 import java.math.BigDecimal;
 
+/**
+ * Represents an all-terrain SUV in the rental fleet.
+ */
 final class SUV extends Vehicle {
     SUV(VehicleId id, String registration, String brand, String model, BigDecimal price, BigDecimal deposit) {
         super(id, registration, brand, model, Category.SUV, price, deposit);
