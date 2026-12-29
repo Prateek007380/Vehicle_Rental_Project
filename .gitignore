@@ -1,0 +1,29 @@
+# Maven and Java build output
+target/
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+
+# IDE and editor files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and local environment files
+*.log
+.env
+.env.*
+
+# Legacy web frontend build output and dependencies
+legacy-web-frontend/node_modules/
+legacy-web-frontend/dist/
